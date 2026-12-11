@@ -185,9 +185,20 @@ const useCases = [
 ];
 const escapeHtml = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderQuestions(){
- const root=document.getElementById("questionnaire");let count=0;
- root.innerHTML=dimensions.map((d,i)=>'<section class="dim" data-dim="'+i+'"><div class="dim-head"><div class="n">DIM. '+String(i+1).padStart(2,"0")+'</div><div><h3>'+escapeHtml(d.title)+'</h3><p>'+escapeHtml(d.desc)+'</p></div></div>'+d.qs.map((q,j)=>{const id='q'+count++;return '<div class="q"><p>'+(j+1)+'. '+escapeHtml(q)+'</p><div class="choices">'+['Inexistant / jamais','Initial / ponctuel','En développement / récurrent','Maîtrisé / formalisé'].map((a,k)=>'<label class="choice"><input type="radio" name="'+id+'" value="'+k+'" onchange="updateProgress()"> <span><b>'+k+'</b> · '+a+'</span></label>').join('')+'</div><div class="na"><label><input type="checkbox" name="'+id+'" value="na" onchange="toggleNA(this)"> Non concerné / impossible à évaluer</label></div></div>'}).join('')+'<div class="notes"><label for="note'+i+'">Observations, exemples, preuves et irritants — '+escapeHtml(d.title)+'</label><textarea id="note'+i+'" placeholder="Exemples concrets, outils utilisés, fréquence, temps passé, irritants, éléments à vérifier…"></textarea></div></section>'}).join('');
- document.getElementById("cases").innerHTML=useCases.map((x,i)=>'<label class="case"><input type="checkbox" value="'+escapeHtml(x)+'"><span>'+escapeHtml(x)+'</span></label>').join('');
+ const root=document.getElementById("questionnaire");
+ let count=0;
+ root.innerHTML=dimensions.map((d,i)=>{
+  const questions=d.qs.map((q,j)=>{
+   const id="q"+(count++);
+   const choices=["Inexistant / jamais","Initial / ponctuel","En développement / récurrent","Maîtrisé / formalisé"].map((label,k)=>
+    '<label class="choice"><input type="radio" name="'+id+'" value="'+k+'" onchange="updateProgress()"> <span><b>'+k+'</b> · '+label+'</span></label>'
+   ).join("");
+   return '<div class="q"><p>'+(j+1)+'. '+escapeHtml(q)+'</p><div class="choices">'+choices+'</div><div class="na"><label><input type="checkbox" name="'+id+'" value="na" onchange="toggleNA(this)"> Non concerné / impossible à évaluer</label></div></div>';
+  }).join("");
+  return '<section class="dim" data-dim="'+i+'"><div class="dim-head"><div class="n">DIM. '+String(i+1).padStart(2,"0")+'</div><div><h3>'+escapeHtml(d.title)+'</h3><p>'+escapeHtml(d.desc)+'</p></div></div>'+questions+'<div class="notes"><label for="note'+i+'">Observations, exemples, preuves et irritants — '+escapeHtml(d.title)+'</label><textarea id="note'+i+'" placeholder="Exemples concrets, outils utilisés, fréquence, temps passé, irritants, éléments à vérifier…"></textarea></div></section>';
+ }).join("");
+ const cases=document.getElementById("cases");
+ cases.innerHTML=useCases.map(x=>'<label class="case"><input type="checkbox" value="'+escapeHtml(x)+'"><span>'+escapeHtml(x)+'</span></label>').join("");
 }
 function toggleNA(el){const radios=document.querySelectorAll('input[name="'+el.name+'"][type=radio]');radios.forEach(r=>{r.disabled=el.checked;if(el.checked)r.checked=false});updateProgress()}
 function updateProgress(){const all=dimensions.length*4;let n=0;for(let i=0;i<all;i++){const name='q'+i;if(document.querySelector('input[name="'+name+'"]:checked')||document.querySelector('input[name="'+name+'"][value="na"]:checked'))n++}document.getElementById('progress').style.width=(n/all*100)+'%';document.getElementById('progressText').textContent=n+' réponse(s) renseignée(s) sur '+all}
