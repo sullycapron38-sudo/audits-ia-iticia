@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b5e">
+<title>Diagnostic IA BTP — ITICIA | SCOP BTP AURA</title>
+<style>
+:root{--navy:#173b5e;--blue:#27618c;--ink:#203244;--muted:#607487;--line:#dce5ed;--bg:#f2f5f8;--white:#fff;--gold:#c48a22;--red:#a94442;--green:#3c7657}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}.wrap{max-width:1080px;margin:auto;padding:20px}.hero{background:linear-gradient(125deg,#173b5e,#28658d);color:white;padding:30px;border-radius:16px;margin:12px 0 18px}.eyebrow{text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:700;opacity:.85}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:9px 0}.hero p{max-width:780px;margin:8px 0 0;color:#e3edf5}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:14px 0;box-shadow:0 3px 14px #1a38500b}.section-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}.num{flex:0 0 34px;height:34px;border-radius:9px;background:#e8f0f6;color:var(--navy);display:grid;place-items:center;font-weight:800}.section-head h2{margin:0;color:var(--navy);font-size:20px}.section-head p{margin:3px 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:13px;color:#344b60}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd7e1;border-radius:8px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #9fc2dc;border-color:var(--blue)}.hint{font-size:12px;color:var(--muted)}.notice{border-left:4px solid var(--gold);background:#fff8e9;padding:12px 14px;border-radius:7px;color:#66522b;font-size:13px;margin:12px 0}.privacy{border-left-color:var(--green);background:#eff7f1;color:#345a42}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:15px 0}.btn{border:0;border-radius:8px;padding:11px 16px;background:var(--navy);color:white;font-weight:700;cursor:pointer;font-size:14px}.btn.secondary{background:#e8eef4;color:var(--navy);border:1px solid #d2dee8}.btn.outline{background:white;color:var(--navy);border:1px solid var(--navy)}.btn:hover{filter:brightness(.96)}.progress-wrap{height:9px;background:#e5ebf0;border-radius:20px;overflow:hidden;margin:12px 0}.progress{height:100%;width:0;background:#3277a5;transition:width .2s}.dim{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#fff;overflow:hidden}.dim-head{padding:16px 18px;background:#f7fafc;display:flex;gap:12px;align-items:flex-start}.dim-head .n{font-weight:800;color:var(--blue);font-size:13px}.dim-head h3{margin:0;color:var(--navy);font-size:17px}.dim-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.q{padding:15px 18px;border-top:1px solid #edf1f4}.q p{margin:0 0 9px;font-weight:650}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.choice{display:flex;align-items:flex-start;gap:7px;border:1px solid #dce5ed;border-radius:8px;padding:8px;font-size:12px;cursor:pointer;line-height:1.35}.choice input{width:auto;margin:2px 0 0;accent-color:var(--blue)}.choice:has(input:checked){background:#edf5fa;border-color:#6f9bb9}.na{margin-top:8px;font-size:12px}.na label{font-weight:500}.notes{padding:14px 18px;background:#fbfcfd;border-top:1px solid #edf1f4}.notes textarea{min-height:74px}.casegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.case{border:1px solid var(--line);border-radius:9px;padding:10px;display:flex;gap:8px;font-size:13px}.case input{width:auto;margin:3px 0 0;accent-color:var(--blue)}.scoregrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.scorebox{background:#f4f8fb;border-radius:10px;padding:13px;text-align:center}.scorebox strong{display:block;color:var(--navy);font-size:25px}.scorebox span{font-size:12px;color:var(--muted)}.barrow{margin:12px 0}.barlabel{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.track{height:10px;background:#e9eef2;border-radius:20px;overflow:hidden}.fill{height:100%;background:#367ba5}.fill.low{background:#b65b53}.fill.mid{background:#c49432}.result-dim{padding:12px 0;border-bottom:1px solid #edf1f4}.result-dim:last-child{border:0}.tag{display:inline-block;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;background:#eaf1f6;color:var(--navy)}.tag.low{background:#faeeee;color:#963e3b}.tag.mid{background:#fff5df;color:#89631d}.tag.good{background:#edf6ef;color:#37664a}.recommendation{padding:12px 14px;border-radius:9px;background:#f2f7fa;margin:9px 0;font-size:13px}.report h3{color:var(--navy)}.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.footer{text-align:center;color:#718394;font-size:12px;padding:22px 0}.checkline{display:flex;gap:8px;align-items:flex-start;font-size:13px}.checkline input{width:auto;margin-top:4px}.print-only{display:none}
+@media(max-width:700px){.wrap{padding:12px}.hero{padding:23px}.grid,.casegrid{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.scoregrid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:16px}.q{padding:13px}.dim-head{padding:14px}}
+@media print{body{background:#fff;font-size:11px}.wrap{max-width:none;padding:0}.hero{background:#fff;color:#173b5e;border:2px solid #173b5e;padding:15px}.hero p{color:#344b60}.card{box-shadow:none;border:0;padding:8px;margin:6px 0}.noprint,.toolbar,.privacy,.notice.formnotice{display:none!important}.dim{break-inside:avoid}.q{padding:7px 10px}.notes textarea{border:0;min-height:35px}.print-only{display:block}.report{display:block!important}.result-dim{break-inside:avoid}button{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">Consortium ITICIA · Université de Lyon · Diagnostic sectoriel</div>
+<h1>Diagnostic de maturité en intelligence artificielle</h1>
+<p><strong>Entreprises du bâtiment · SCOP BTP Auvergne-Rhône-Alpes</strong><br>Un diagnostic approfondi pour repérer les opportunités concrètes de l'IA dans les activités du bâtiment, mesurer le niveau de préparation de l'entreprise et identifier les besoins d'accompagnement et de formation.</p>
+</header>
+<div class="notice privacy"><strong>Confidentialité et fonctionnement :</strong> cet outil fonctionne localement dans votre navigateur. Les réponses ne sont pas transmises à un serveur et ne sont pas enregistrées sur GitHub. Évitez néanmoins de saisir des données personnelles sensibles, des secrets d'affaires ou des informations nominatives inutiles. Le rapport est généré à partir des réponses déclarées et doit être validé avec l'entreprise.</div>
+<section class="card" id="identity">
+<div class="section-head"><div class="num">01</div><div><h2>Identification de l'entreprise</h2><p>Informations de cadrage nécessaires à l'interprétation du diagnostic.</p></div></div>
+<div class="grid">
+<div class="field"><label for="company">Entreprise / SCOP *</label><input id="company" placeholder="Raison sociale" required></div>
+<div class="field"><label for="date">Date du diagnostic</label><input id="date" type="date"></div>
+<div class="field"><label for="interviewees">Personnes rencontrées</label><input id="interviewees" placeholder="Fonction(s), sans données personnelles inutiles"></div>
+<div class="field"><label for="auditor">Auditeur ITICIA</label><input id="auditor" value="Sully Capron"></div>
+<div class="field"><label for="activity">Activité principale</label><select id="activity"><option value="">Sélectionner</option><option>Entreprise générale / construction</option><option>Gros œuvre / maçonnerie</option><option>Second œuvre / aménagement</option><option>Électricité / génie climatique / plomberie</option><option>Charpente / couverture / enveloppe</option><option>Travaux publics / VRD</option><option>Rénovation énergétique</option><option>Menuiserie / fabrication / atelier</option><option>Maîtrise d'œuvre / bureau d'études</option><option>Autre activité du bâtiment</option></select></div>
+<div class="field"><label for="size">Effectif</label><select id="size"><option value="">Sélectionner</option><option>1 à 9 salariés</option><option>10 à 19 salariés</option><option>20 à 49 salariés</option><option>50 à 99 salariés</option><option>100 à 249 salariés</option><option>250 salariés et plus</option></select></div>
+<div class="field"><label for="scope">Périmètre du diagnostic</label><select id="scope"><option>Entreprise entière</option><option>Direction / fonctions support</option><option>Études et chiffrage</option><option>Conduite de travaux / chantier</option><option>Atelier / production</option><option>Plusieurs établissements / agences</option></select></div>
+<div class="field"><label for="coop">Organisation coopérative</label><select id="coop"><option>SCOP avec salariés-associés majoritaires</option><option>SCOP en développement de l'association des salariés</option><option>SCIC / structure coopérative</option><option>Autre statut / à préciser</option></select></div>
+<div class="field full"><label for="context">Contexte, enjeux et attentes exprimés</label><textarea id="context" placeholder="Activité, organisation, marchés, difficultés actuelles, attentes de la direction et des équipes…"></textarea></div>
+</div>
+</section>
+<section class="card" id="instructions">
+<div class="section-head"><div class="num">02</div><div><h2>Mode d'emploi et échelle d'évaluation</h2><p>Évaluer la réalité des pratiques, pas uniquement les intentions.</p></div></div>
+<div class="grid">
+<div><strong>0 — Inexistant</strong><p class="small">Aucun usage, processus ou dispositif identifié.</p></div>
+<div><strong>1 — Initial</strong><p class="small">Pratiques ponctuelles, individuelles ou peu formalisées.</p></div>
+<div><strong>2 — En développement</strong><p class="small">Pratiques récurrentes, partiellement structurées et partagées.</p></div>
+<div><strong>3 — Maîtrisé</strong><p class="small">Pratiques définies, suivies, évaluées et améliorées.</p></div>
+</div>
+<div class="notice"><strong>Consigne d'entretien :</strong> demander des exemples récents, des volumes, des temps passés, des outils réellement utilisés et des éléments de preuve. En cas d'information inconnue, ne pas surévaluer : noter « à vérifier » dans les observations. L'option « Non concerné » est exclue du calcul.</div>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div><div class="small" id="progressText">0 réponse renseignée sur 48</div>
+</section>
+<div id="questionnaire"></div>
+<section class="card">
+<div class="section-head"><div class="num">15</div><div><h2>Cas d'usage à approfondir</h2><p>Sélectionner les opportunités qui méritent une étude plus détaillée avec les équipes.</p></div></div>
+<div class="casegrid" id="cases"></div>
+<div class="field" style="margin-top:14px"><label for="otherCases">Autres cas d'usage ou irritants métiers identifiés</label><textarea id="otherCases" placeholder="Décrire les besoins non couverts par la liste…"></textarea></div>
+</section>
+<section class="card">
+<div class="section-head"><div class="num">16</div><div><h2>Priorités, conditions de réussite et décision</h2><p>Faire émerger les conditions concrètes de passage à l'action.</p></div></div>
+<div class="grid">
+<div class="field"><label for="priority">Priorité métier n° 1</label><textarea id="priority" placeholder="Quel problème faut-il résoudre en premier ?"></textarea></div>
+<div class="field"><label for="sponsor">Sponsor / décideur à mobiliser</label><textarea id="sponsor" placeholder="Direction, gérance, conseil coopératif, responsable métier…"></textarea></div>
+<div class="field"><label for="constraints">Contraintes et points de vigilance</label><textarea id="constraints" placeholder="Charge chantier, saisonnalité, budget, qualité des données, acceptabilité…"></textarea></div>
+<div class="field"><label for="training">Besoins de formation pressentis</label><textarea id="training" placeholder="Dirigeants, conducteurs de travaux, chargés d'affaires, fonctions support, compagnons…"></textarea></div>
+<div class="field"><label for="budget">Budget / financement envisagé</label><textarea id="budget" placeholder="Budget à préciser, OPCO, plan de développement des compétences, autres pistes à vérifier…"></textarea></div>
+<div class="field"><label for="next">Prochaine étape convenue</label><textarea id="next" placeholder="Action, responsable, échéance…"></textarea></div>
+</div>
+</section>
+<div class="toolbar noprint">
+<button class="btn" onclick="generateReport()">Générer la restitution complète</button>
+<button class="btn secondary" onclick="saveDraft()">Exporter les réponses (JSON)</button>
+<button class="btn secondary" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+<button class="btn outline" onclick="resetForm()">Réinitialiser</button>
+</div>
+<div id="report" class="card report hidden">
+<div class="section-head"><div class="num">17</div><div><h2>Restitution du diagnostic — synthèse de maturité IA BTP</h2><p id="reportMeta"></p></div></div>
+<div class="scoregrid" id="overall"></div>
+<h3>Résultats par dimension</h3><div id="dimensionResults"></div>
+<h3>Analyse et recommandations prioritaires</h3><div id="recommendations"></div>
+<h3>Cas d'usage retenus</h3><div id="selectedCases"></div>
+<h3>Conditions de réussite et prochaines étapes</h3><div id="actionSummary"></div>
+<p class="small" style="margin-top:18px">Document de travail établi à partir des informations communiquées lors du diagnostic. Les scores constituent un indicateur de maturité et ne valent ni certification, ni audit réglementaire, ni garantie de gains. Les recommandations doivent être confirmées par une analyse métier, technique, juridique et économique.</p>
+<div class="toolbar noprint"><button class="btn" onclick="window.print()">Imprimer / PDF</button><button class="btn secondary" onclick="saveDraft()">Télécharger les réponses JSON</button></div>
+</div>
+<footer class="footer">ITICIA · Université de Lyon · Diagnostic IA BTP · Outil d'aide à l'analyse et à la décision</footer>
+</div>
+<script>
+const dimensions = [
+{title:"Gouvernance coopérative, stratégie et pilotage",desc:"Vision de la direction, fonctionnement de la SCOP, association des salariés et capacité à décider collectivement.",qs:[
+"Une vision ou des objectifs concernant l'intelligence artificielle ont-ils été discutés et partagés au sein de la direction ou des instances de la SCOP ?",
+"Les salariés-associés et les équipes opérationnelles sont-ils associés à l'identification des besoins et aux décisions concernant les outils numériques et l'IA ?",
+"Les projets numériques ou IA sont-ils pilotés avec un responsable, des objectifs, des moyens et des critères de réussite identifiés ?",
+"Les impacts attendus sur le travail, les métiers, la qualité de service et la répartition de la valeur sont-ils discutés collectivement ?"]},
+{title:"Développement commercial, appels d'offres et relation client",desc:"Prospection, analyse des consultations, dossiers de réponse, relation client et suivi commercial.",qs:[
+"Les équipes disposent-elles d'une méthode structurée pour détecter, qualifier et suivre les opportunités commerciales et consultations ?",
+"Les dossiers de consultation (RC, CCAP, CCTP, plans, annexes) sont-ils analysés et synthétisés avec une méthode reproductible ?",
+"La préparation des mémoires techniques, variantes, références et pièces administratives mobilise-t-elle des modèles fiables et réutilisables ?",
+"Les demandes clients, échanges, comptes rendus et historiques commerciaux sont-ils centralisés et facilement exploitables ?"]},
+{title:"Études techniques, métrés, devis et chiffrage",desc:"Lecture des pièces, quantitatifs, estimation, déboursés, variantes et préparation des offres.",qs:[
+"Les métrés et quantitatifs sont-ils réalisés à partir de données structurées et de méthodes homogènes ?",
+"Les équipes peuvent-elles retrouver et réutiliser les historiques de prix, déboursés, temps unitaires et coûts réels ?",
+"Les écarts entre devis, budget prévisionnel et coûts constatés sont-ils analysés pour améliorer les futurs chiffrages ?",
+"Les documents techniques (plans, CCTP, fiches produits, notes de calcul) sont-ils facilement accessibles et exploitables par les équipes ?"]},
+{title:"Préparation et conduite de travaux",desc:"Planification, coordination, suivi budgétaire, sous-traitance, aléas et arbitrages.",qs:[
+"Les plannings de travaux sont-ils construits, partagés et actualisés à partir d'informations fiables ?",
+"Les conducteurs de travaux disposent-ils d'une vision consolidée de l'avancement, des ressources, des coûts et des points bloquants ?",
+"Les aléas, retards, modifications, réserves et décisions sont-ils tracés et reliés aux lots ou opérations concernés ?",
+"Les informations entre études, conduite de travaux, équipes chantier, sous-traitants et direction circulent-elles sans ressaisie excessive ?"]},
+{title:"Exécution de chantier, terrain et traçabilité",desc:"Remontées terrain, comptes rendus, photos, avancement, réserves et communication.",qs:[
+"Les comptes rendus de chantier sont-ils produits selon une trame commune et diffusés aux bons interlocuteurs ?",
+"Les photos, observations, réserves et non-conformités sont-elles classées par chantier, date, zone et lot ?",
+"Les équipes terrain disposent-elles de moyens simples pour transmettre rapidement les informations utiles depuis le chantier ?",
+"Les informations collectées sur chantier sont-elles réutilisées pour le suivi, la facturation, la qualité et le retour d'expérience ?"]},
+{title:"Achats, fournisseurs, stocks et logistique",desc:"Consultations fournisseurs, commandes, approvisionnements, disponibilité et suivi matière.",qs:[
+"Les demandes de prix, comparatifs fournisseurs et validations d'achats suivent-ils un processus partagé et traçable ?",
+"Les approvisionnements sont-ils anticipés et rapprochés des plannings et besoins réels des chantiers ?",
+"Les stocks, consommations, retours et pertes de matériaux sont-ils suivis avec un niveau de fiabilité suffisant ?",
+"Les informations fournisseurs (tarifs, délais, fiches techniques, certifications) sont-elles centralisées et actualisées ?"]},
+{title:"Gestion administrative, financière et facturation",desc:"Devis, situations, factures, contrats, pièces justificatives, trésorerie et relances.",qs:[
+"Les devis, commandes, situations de travaux, factures et pièces justificatives sont-ils traités avec des circuits clairs ?",
+"Les données nécessaires à la facturation et au suivi des situations sont-elles disponibles sans ressaisies multiples ?",
+"Les retards de paiement, relances, écarts de facturation et indicateurs de trésorerie sont-ils suivis régulièrement ?",
+"Les documents administratifs récurrents sont-ils classés, versionnés et retrouvés rapidement ?"]},
+{title:"Ressources humaines, compétences et organisation du travail",desc:"Recrutement, intégration, transmission des savoir-faire, formation et dialogue social.",qs:[
+"Les compétences disponibles, habilitations, qualifications et besoins de montée en compétences sont-ils identifiés et actualisés ?",
+"Les processus de recrutement, intégration, gestion des absences et planification des équipes sont-ils structurés ?",
+"Les savoir-faire techniques et retours d'expérience des compagnons et salariés expérimentés sont-ils capitalisés ?",
+"Les collaborateurs disposent-ils d'occasions de formation et d'expérimentation sur les outils numériques et l'IA ?"]},
+{title:"Santé, sécurité, prévention et conformité chantier",desc:"DUERP, PPSPS, modes opératoires, causeries, incidents et prévention des risques.",qs:[
+"Le DUERP, les PPSPS, plans de prévention et modes opératoires sont-ils à jour et adaptés aux situations réelles de chantier ?",
+"Les observations de sécurité, presque-accidents, incidents et actions correctives sont-ils collectés et analysés ?",
+"Les consignes, plans de prévention et documents de sécurité sont-ils accessibles aux personnes concernées au bon moment ?",
+"Les équipes disposent-elles d'un processus de vérification humaine pour toute information ou recommandation automatisée touchant à la sécurité ?"]},
+{title:"Qualité, environnement et performance matière",desc:"Contrôles, conformité, déchets, réemploi, énergie, traçabilité et engagements environnementaux.",qs:[
+"Les contrôles qualité, fiches d'autocontrôle, non-conformités et levées de réserves sont-ils suivis de manière structurée ?",
+"Les déchets, chutes, consommations de matériaux et possibilités de réemploi sont-ils mesurés ou documentés ?",
+"Les exigences environnementales des marchés et les justificatifs associés sont-ils identifiés et suivis ?",
+"Les retours d'expérience permettent-ils de réduire les reprises, pertes matière, déplacements inutiles et consommations ?"]},
+{title:"Données, logiciels métiers, BIM et infrastructure numérique",desc:"ERP, devis/facturation, planning, GED, BIM, interopérabilité, qualité des données et équipements.",qs:[
+"Les principaux outils (gestion, devis, comptabilité, planning, GED, BIM) sont-ils connus et utilisés de façon cohérente ?",
+"Les données métier sont-elles suffisamment fiables, structurées, accessibles et mises à jour pour être exploitées ?",
+"Les logiciels et fichiers peuvent-ils échanger des informations sans ressaisies ou ruptures fréquentes ?",
+"Les accès, sauvegardes, mises à jour, équipements et connexions des équipes terrain sont-ils gérés de manière maîtrisée ?"]},
+{title:"Usages de l'IA, cybersécurité, données personnelles et conformité",desc:"Expérimentations, règles d'usage, validation humaine, sécurité, RGPD et cadre réglementaire.",qs:[
+"Les usages existants ou expérimentations d'IA sont-ils recensés (outils, utilisateurs, finalités et données utilisées) ?",
+"Les collaborateurs disposent-ils de règles claires sur les informations qu'ils peuvent ou ne peuvent pas saisir dans des outils d'IA ?",
+"Les résultats produits par l'IA sont-ils vérifiés par une personne compétente avant utilisation dans un devis, une étude, un document contractuel ou une décision ?",
+"Les risques liés aux données personnelles, à la confidentialité, à la cybersécurité, aux droits d'auteur et aux obligations applicables sont-ils examinés avant le déploiement d'un outil ?"]}
+];
+const useCases = [
+"Pré-analyse de DCE, RC, CCAP et CCTP","Aide à la rédaction de mémoires techniques","Extraction et comparaison de quantitatifs","Assistance au chiffrage et analyse des déboursés","Recherche dans les bibliothèques de prix et historiques","Préparation de devis et courriers clients","Comptes rendus de réunions et réunions de chantier","Synthèse des rapports journaliers et remontées terrain","Classement et recherche dans les photos de chantier","Suivi des plannings, retards et alertes","Comparaison des offres fournisseurs","Prévision des approvisionnements et stocks","Lecture et classement des factures et situations","Relances administratives et suivi documentaire","Capitalisation des savoir-faire et procédures","Création de supports de formation et tutoriels métiers","Aide à la préparation des causeries sécurité","Recherche dans les documents DUERP / PPSPS (avec validation experte)","Suivi des contrôles qualité et réserves","Suivi des déchets, chutes et réemploi des matériaux","Exploitation de maquettes BIM et documentation technique","Assistant interne de recherche dans les procédures","Automatisation de tâches administratives répétitives","Analyse des retours clients et satisfaction"
+];
+const escapeHtml = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderQuestions(){
+ const root=document.getElementById("questionnaire");let count=0;
+ root.innerHTML=dimensions.map((d,i)=>'<section class="dim" data-dim="'+i+'"><div class="dim-head"><div class="n">DIM. '+String(i+1).padStart(2,"0")+'</div><div><h3>'+escapeHtml(d.title)+'</h3><p>'+escapeHtml(d.desc)+'</p></div></div>'+d.qs.map((q,j)=>{const id='q'+count++;return '<div class="q"><p>'+(j+1)+'. '+escapeHtml(q)+'</p><div class="choices">'+['Inexistant / jamais','Initial / ponctuel','En développement / récurrent','Maîtrisé / formalisé'].map((a,k)=>'<label class="choice"><input type="radio" name="'+id+'" value="'+k+'" onchange="updateProgress()"> <span><b>'+k+'</b> · '+a+'</span></label>').join('')+'</div><div class="na"><label><input type="checkbox" name="'+id+'" value="na" onchange="toggleNA(this)"> Non concerné / impossible à évaluer</label></div></div>'}).join('')+'<div class="notes"><label for="note'+i+'">Observations, exemples, preuves et irritants — '+escapeHtml(d.title)+'</label><textarea id="note'+i+'" placeholder="Exemples concrets, outils utilisés, fréquence, temps passé, irritants, éléments à vérifier…"></textarea></div></section>'}).join('');
+ document.getElementById("cases").innerHTML=useCases.map((x,i)=>'<label class="case"><input type="checkbox" value="'+escapeHtml(x)+'"><span>'+escapeHtml(x)+'</span></label>').join('');
+}
+function toggleNA(el){const radios=document.querySelectorAll('input[name="'+el.name+'"][type=radio]');radios.forEach(r=>{r.disabled=el.checked;if(el.checked)r.checked=false});updateProgress()}
+function updateProgress(){const all=dimensions.length*4;let n=0;for(let i=0;i<all;i++){const name='q'+i;if(document.querySelector('input[name="'+name+'"]:checked')||document.querySelector('input[name="'+name+'"][value="na"]:checked'))n++}document.getElementById('progress').style.width=(n/all*100)+'%';document.getElementById('progressText').textContent=n+' réponse(s) renseignée(s) sur '+all}
+function calc(){let scores=[];let idx=0;dimensions.forEach((d,i)=>{let vals=[];d.qs.forEach(()=>{let na=document.querySelector('input[name="q'+idx+'"][value="na"]')?.checked;let v=document.querySelector('input[name="q'+idx+'"]:checked');if(!na&&v)vals.push(Number(v.value));idx++});let pct=vals.length?vals.reduce((a,b)=>a+b,0)/(vals.length*3)*100:null;scores.push({title:d.title,pct,answered:vals.length,total:4,notes:document.getElementById('note'+i).value})});let usable=scores.filter(s=>s.pct!==null);return {scores,overall:usable.length?usable.reduce((a,s)=>a+s.pct,0)/usable.length:null,answered:usable.reduce((a,s)=>a+s.answered,0)}}
+function maturity(p){if(p===null)return{label:"Données insuffisantes",desc:"Compléter les réponses avant de conclure."};if(p<25)return{label:"Niveau 1 — Découverte",desc:"Les pratiques sont principalement informelles ou inexistantes. Priorité à l'acculturation, à l'identification des irritants et à la sécurisation des usages."};if(p<50)return{label:"Niveau 2 — Émergent",desc:"Des pratiques et premiers usages existent, mais restent hétérogènes. Structurer les processus, les règles et les premiers cas d'usage."};if(p<75)return{label:"Niveau 3 — Structuration",desc:"Les bases sont présentes. Priorité à l'intégration dans les métiers, à la mesure des résultats et à la montée en compétences."};return{label:"Niveau 4 — Maîtrise",desc:"Les pratiques sont largement structurées. Consolider la gouvernance, l'amélioration continue, la sécurité et le partage des résultats."}}
+function recFor(s){if(s.pct===null)return"Compléter l'évaluation et recueillir des éléments factuels.";if(s.pct<25)return"Organiser un atelier métier pour recenser les irritants, formaliser les pratiques existantes et identifier un premier cas d'usage sans donnée sensible.";if(s.pct<50)return"Formaliser un processus cible, sélectionner un outil adapté et réaliser un pilote limité avec responsable, indicateurs et validation humaine.";if(s.pct<75)return"Déployer progressivement les usages éprouvés, former les utilisateurs concernés et mesurer les gains, la qualité et les risques.";return"Optimiser les usages, auditer régulièrement les résultats et partager les retours d'expérience dans l'entreprise."}
+function generateReport(){
+ const company=document.getElementById('company').value.trim();if(!company){alert("Merci de renseigner le nom de l'entreprise.");document.getElementById('company').focus();return}
+ const c=calc(),m=maturity(c.overall),date=document.getElementById('date').value||new Date().toLocaleDateString('fr-FR');
+ document.getElementById('reportMeta').textContent=company+' · '+date+' · '+(document.getElementById('activity').value||'Activité non précisée')+' · '+(document.getElementById('size').value||'Effectif non précisé');
+ document.getElementById('overall').innerHTML='<div class="scorebox"><strong>'+(c.overall===null?'—':Math.round(c.overall)+'%')+'</strong><span>Maturité globale indicative</span></div><div class="scorebox"><strong>'+m.label.split(' — ')[0]+'</strong><span>'+m.label.split(' — ')[1]+'</span></div><div class="scorebox"><strong>'+c.answered+'/48</strong><span>Questions évaluées</span></div><div class="scorebox"><strong>'+c.scores.filter(s=>s.pct!==null).length+'/12</strong><span>Dimensions documentées</span></div><div class="field full"><p>'+m.desc+'</p></div>';
+ document.getElementById('dimensionResults').innerHTML=c.scores.map(s=>{let cls=s.pct===null?'':s.pct<35?'low':s.pct<65?'mid':'good';let label=s.pct===null?'Non évalué':s.pct<35?'À renforcer':s.pct<65?'En progression':'Point d’appui';return '<div class="result-dim"><div class="barlabel"><strong>'+escapeHtml(s.title)+'</strong><span class="tag '+cls+'">'+(s.pct===null?'N/E':Math.round(s.pct)+'%')+' · '+label+'</span></div><div class="track"><div class="fill '+cls+'" style="width:'+(s.pct||0)+'%"></div></div>'+(s.notes?'<p class="small"><strong>Constats :</strong> '+escapeHtml(s.notes)+'</p>':'')+'</div>'}).join('');
+ const sorted=c.scores.filter(s=>s.pct!==null).sort((a,b)=>a.pct-b.pct);const weakest=sorted.slice(0,3);const strongest=sorted.slice(-2).reverse();
+ document.getElementById('recommendations').innerHTML='<div class="recommendation"><strong>Priorités de progrès :</strong><ol>'+weakest.map(s=>'<li><strong>'+escapeHtml(s.title)+'</strong> ('+Math.round(s.pct)+'%) — '+escapeHtml(recFor(s))+'</li>').join('')+'</ol></div><div class="recommendation"><strong>Points d’appui :</strong> '+(strongest.length?strongest.map(s=>escapeHtml(s.title)+' ('+Math.round(s.pct)+'%)').join(' ; '):'À documenter')+'. Capitaliser sur ces pratiques pour diffuser les méthodes au sein de la SCOP.</div><div class="recommendation"><strong>Point de vigilance sectoriel :</strong> toute utilisation de l'IA pour le chiffrage, les études, la sécurité, les documents contractuels ou les décisions RH doit faire l'objet d'une vérification humaine compétente. Un résultat généré ne constitue pas une validation technique ou réglementaire.</div>';
+ const chosen=[...document.querySelectorAll('#cases input:checked')].map(x=>x.value);document.getElementById('selectedCases').innerHTML=chosen.length?'<ul>'+chosen.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>':'Aucun cas d’usage n’a été sélectionné. Les préciser lors de la restitution.';
+ const fields=[['Priorité métier', 'priority'],['Sponsor / décideur','sponsor'],['Contraintes et vigilances','constraints'],['Besoins de formation','training'],['Budget / financement','budget'],['Prochaine étape','next'],['Autres cas d’usage','otherCases']];
+ document.getElementById('actionSummary').innerHTML=fields.map(([l,id])=>'<p><strong>'+l+' :</strong> '+(document.getElementById(id).value.trim()?escapeHtml(document.getElementById(id).value).replace(/\n/g,'<br>'):'À préciser lors de la restitution.')+'</p>').join('');
+ document.getElementById('report').classList.remove('hidden');document.getElementById('report').scrollIntoView({behavior:'smooth'});
+}
+function collect(){let c=calc();let answers=[];let idx=0;dimensions.forEach(d=>d.qs.forEach(q=>{let na=document.querySelector('input[name="q'+idx+'"][value="na"]')?.checked;let v=document.querySelector('input[name="q'+idx+'"]:checked');answers.push({dimension:d.title,question:q,value:na?'Non concerné':v?Number(v.value):null});idx++}));return {outil:"Diagnostic IA BTP ITICIA",version:"1.0",entreprise:document.getElementById('company').value,date:document.getElementById('date').value,activité:document.getElementById('activity').value,effectif:document.getElementById('size').value,périmètre:document.getElementById('scope').value,organisation:document.getElementById('coop').value,personnesRencontrées:document.getElementById('interviewees').value,auditeur:document.getElementById('auditor').value,contexte:document.getElementById('context').value,réponses:answers,scores:c.scores,scoreGlobal:c.overall,observations:dimensions.map((d,i)=>({dimension:d.title,notes:document.getElementById('note'+i).value})),casUsage:[...document.querySelectorAll('#cases input:checked')].map(x=>x.value),autresCas:document.getElementById('otherCases').value,priorité:document.getElementById('priority').value,sponsor:document.getElementById('sponsor').value,contraintes:document.getElementById('constraints').value,formation:document.getElementById('training').value,budget:document.getElementById('budget').value,prochaineÉtape:document.getElementById('next').value}}
+function saveDraft(){let data=collect();let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='diagnostic-ia-btp-'+(data.entreprise||'entreprise').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href)}
+function resetForm(){if(confirm("Effacer toutes les réponses et recommencer ?"))location.reload()}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);renderQuestions();updateProgress();
+</script>
+</body>
+</html>
