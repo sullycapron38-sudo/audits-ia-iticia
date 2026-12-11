@@ -22,7 +22,7 @@ function doPost(e) {
       return receiptPage({ ok: false, message: 'Données absentes ou trop volumineuses.' });
     }
     const data = JSON.parse(raw);
-    if (data.website) return receiptPage({ ok: false, message: 'Transmission refusée.' }); // honeypot
+    if ((e.parameter && e.parameter.website) || data.website) return receiptPage({ ok: false, message: 'Transmission refusée.' }); // honeypot
     if (!data.entreprise || !Array.isArray(data.réponses) || data.réponses.length !== 48) {
       return receiptPage({ ok: false, message: 'Le diagnostic est incomplet ou invalide.' });
     }
