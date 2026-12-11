@@ -20,9 +20,9 @@ permalink: /audit-btp-scop.html
 #internalContext dl{display:grid;grid-template-columns:180px 1fr;gap:5px 12px}
 #internalContext dd{margin:0}
 @media print{
- body.print-external #internalReport,body.print-external #identity,body.print-external #instructions,body.print-external #questionnaire,body.print-external #cases,body.print-external #priority,body.print-external .toolbar,body.print-external header,body.print-external footer{display:none!important}
+ body.print-external .wrap > .card:not(#report),body.print-external #questionnaire,body.print-external .toolbar,body.print-external header,body.print-external footer{display:none!important}
  body.print-external #report{display:block!important;box-shadow:none;border:0}
- body.print-internal #report,body.print-internal #identity,body.print-internal #instructions,body.print-internal #questionnaire,body.print-internal #cases,body.print-internal .toolbar,body.print-internal header,body.print-internal footer{display:none!important}
+ body.print-internal .wrap > .card:not(#internalReport),body.print-internal #questionnaire,body.print-internal .toolbar,body.print-internal header,body.print-internal footer{display:none!important}
  body.print-internal #internalReport{display:block!important;box-shadow:none;border:0}
  body.print-internal #internalAnswers{display:block!important}
  body.print-external .wrap,body.print-internal .wrap{max-width:none;padding:0}
