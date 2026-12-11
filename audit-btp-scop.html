@@ -262,6 +262,7 @@ function collect(){let c=calc();let answers=[];let idx=0;dimensions.forEach(d=>d
 
 const ITICIA_RECEIVER_URL = "https://script.google.com/macros/s/AKfycbwsfQkxw6N77r8KrGxGpNo5915MPCDGVbvASvXJ2wiFOiq8kaMvYoEQOFYUlyX1YpHHOw/exec";
 let sendingDiagnostic = false;
+let sendTimeout = null;
 function showSendStatus(message, kind){
  const box=document.getElementById('sendStatus');
  box.classList.remove('hidden');
@@ -281,15 +282,22 @@ function submitDiagnostic(){
  const form=document.getElementById('sendForm');
  document.getElementById('sendPayload').value=JSON.stringify(data);
  sendingDiagnostic=true;
- showSendStatus("Transmission en cours… Ne fermez pas cette page avant la confirmation.",'wait');
+ showSendStatus("Transmission en cours… Attendez la confirmation. Si elle n’arrive pas sous 45 secondes, vérifiez la réception dans Google Sheets avant tout nouvel envoi.",'wait');
  form.action=ITICIA_RECEIVER_URL;
  form.submit();
+ clearTimeout(sendTimeout);
+ sendTimeout=setTimeout(function(){
+  if(!sendingDiagnostic)return;
+  sendingDiagnostic=false;
+  showSendStatus("Aucune confirmation reçue après 45 secondes. Le diagnostic a peut-être été enregistré malgré tout. Vérifiez d’abord la feuille Google Sheets « ITICIA — Diagnostics IA BTP reçus » avant de renvoyer. Si aucune ligne n’apparaît, téléchargez le JSON et contactez ITICIA.",'error');
+ },45000);
 }
 window.addEventListener('message',function(event){
  if(event.source!==document.getElementById('sendFrame').contentWindow)return;
  const result=event.data;
  if(!result||typeof result!=='object'||typeof result.ok!=='boolean')return;
  sendingDiagnostic=false;
+ clearTimeout(sendTimeout);
  if(result.ok){
   showSendStatus("Diagnostic reçu par ITICIA. Identifiant : "+result.id+" · Réception : "+result.date+". Conservez cet identifiant.",'ok');
  }else{
