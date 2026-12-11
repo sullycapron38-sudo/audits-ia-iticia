@@ -43,7 +43,7 @@ permalink: /audit-btp-scop.html
 <h1>Diagnostic de maturité en intelligence artificielle</h1>
 <p><strong>Entreprises du bâtiment · SCOP BTP Auvergne-Rhône-Alpes</strong><br>Un diagnostic approfondi pour repérer les opportunités concrètes de l'IA dans les activités du bâtiment, mesurer le niveau de préparation de l'entreprise et identifier les besoins d'accompagnement et de formation.</p>
 </header>
-<div class="notice privacy"><strong>Confidentialité et fonctionnement :</strong> les réponses restent dans votre navigateur tant que vous ne cliquez pas sur « Transmettre mon diagnostic à ITICIA ». En cas de transmission, elles sont envoyées au service Google Apps Script associé à ITICIA et enregistrées dans une feuille Google privée appartenant au gestionnaire du service ; une notification peut également être envoyée par e-mail. Évitez de saisir des données personnelles sensibles, des secrets d’affaires ou des informations nominatives inutiles. Le rapport est généré à partir des réponses déclarées et doit être validé avec l’entreprise.</div>
+<div class="notice privacy"><strong>Confidentialité et fonctionnement :</strong> vos réponses restent dans votre navigateur. À la fin du diagnostic, téléchargez le fichier JSON puis envoyez-le en pièce jointe par e-mail à votre interlocuteur ITICIA, à l’adresse qui vous a été communiquée. Aucun envoi automatique ni stockage en ligne n’est effectué depuis cette page. Évitez de saisir des données personnelles sensibles, des secrets d’affaires ou des informations nominatives inutiles. Le rapport est généré à partir des réponses déclarées et doit être validé avec l’entreprise.</div>
 <section class="card" id="identity">
 <div class="section-head"><div class="num">01</div><div><h2>Identification de l'entreprise</h2><p>Informations de cadrage nécessaires à l'interprétation du diagnostic.</p></div></div>
 <div class="grid">
@@ -98,20 +98,21 @@ permalink: /audit-btp-scop.html
  <p class="small">Document de travail ITICIA. Les informations doivent être vérifiées et complétées avant toute décision ou transmission externe.</p>
 </div>
 
+<section class="card noprint" id="sendByEmail">
+<div class="section-head"><div class="num">17</div><div><h2>Transmettre votre diagnostic à ITICIA par e-mail</h2><p>Une procédure simple : téléchargez le fichier JSON et joignez-le à votre message.</p></div></div>
+<div class="notice"><strong>Étape 1 — Télécharger le fichier :</strong> cliquez sur le bouton « Télécharger mon diagnostic (JSON) ». Un fichier se téléchargera sur votre ordinateur. Conservez-le sans le modifier.</div>
+<div class="notice"><strong>Étape 2 — Ouvrir votre messagerie :</strong> créez un nouveau message à destination de l’adresse e-mail ITICIA qui vous a été communiquée par votre interlocuteur.</div>
+<div class="notice"><strong>Étape 3 — Joindre le fichier :</strong> ajoutez le fichier JSON téléchargé en pièce jointe. Son nom commence par « diagnostic-ia-btp- ».</div>
+<div class="notice"><strong>Étape 4 — Envoyer le message :</strong> indiquez en objet « Transmission du diagnostic IA BTP – [Nom de l’entreprise] », puis envoyez votre e-mail. Votre interlocuteur ITICIA vous confirmera sa bonne réception.</div>
+<p class="small">Le fichier JSON contient vos réponses et les informations de cadrage saisies. Vérifiez son contenu avant l’envoi et ne transmettez pas d’informations confidentielles ou personnelles non nécessaires.</p>
+<div class="toolbar"><button class="btn" onclick="saveDraft()">Télécharger mon diagnostic (JSON)</button></div>
+</section>
 <div class="toolbar noprint">
 <button class="btn" onclick="generateReport()">Générer la restitution complète</button>
-<button class="btn secondary" onclick="saveDraft()">Exporter les réponses (JSON)</button>
-<button class="btn" onclick="submitDiagnostic()">Transmettre mon diagnostic à ITICIA</button>
 <button class="btn secondary" onclick="printReport('external')">PDF — Rapport entreprise</button>
 <button class="btn secondary" onclick="printReport('internal')">PDF — Rapport interne ITICIA</button>
 <button class="btn outline" onclick="resetForm()">Réinitialiser</button>
 </div>
-<div id="sendStatus" class="notice hidden" role="status" aria-live="polite"></div>
-<form id="sendForm" method="POST" target="sendFrame" style="display:none">
-<input type="hidden" name="payload" id="sendPayload">
-<input type="text" name="website" tabindex="-1" autocomplete="off">
-</form>
-<iframe name="sendFrame" id="sendFrame" title="Confirmation de transmission" style="display:none"></iframe>
 <div id="report" class="card report hidden">
 <div class="section-head"><div class="num">17</div><div><h2>Restitution du diagnostic — synthèse de maturité IA BTP</h2><p id="reportMeta"></p></div></div>
 <div class="scoregrid" id="overall"></div>
@@ -120,7 +121,7 @@ permalink: /audit-btp-scop.html
 <h3>Cas d'usage retenus</h3><div id="selectedCases"></div>
 <h3>Conditions de réussite et prochaines étapes</h3><div id="actionSummary"></div>
 <p class="small" style="margin-top:18px">Document de travail établi à partir des informations communiquées lors du diagnostic. Les scores constituent un indicateur de maturité et ne valent ni certification, ni audit réglementaire, ni garantie de gains. Les recommandations doivent être confirmées par une analyse métier, technique, juridique et économique.</p>
-<div class="toolbar noprint"><button class="btn" onclick="window.print()">Imprimer / PDF</button><button class="btn secondary" onclick="saveDraft()">Télécharger les réponses JSON</button></div>
+<div class="toolbar noprint"><button class="btn" onclick="window.print()">Imprimer / PDF</button><button class="btn secondary" onclick="saveDraft()">Télécharger mon diagnostic (JSON)</button></div>
 </div>
 <footer class="footer">ITICIA · Université de Lyon · Diagnostic IA BTP · Outil d'aide à l'analyse et à la décision</footer>
 </div>
@@ -259,51 +260,6 @@ function printReport(type){
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-external','print-internal'));
 
 function collect(){let c=calc();let answers=[];let idx=0;dimensions.forEach(d=>d.qs.forEach(q=>{let na=document.querySelector('input[name="q'+idx+'"][value="na"]')?.checked;let v=document.querySelector('input[name="q'+idx+'"]:checked');answers.push({dimension:d.title,question:q,value:na?'Non concerné':v?Number(v.value):null});idx++}));return {outil:"Diagnostic IA BTP ITICIA",version:"1.0",entreprise:document.getElementById('company').value,date:document.getElementById('date').value,activité:document.getElementById('activity').value,effectif:document.getElementById('size').value,périmètre:document.getElementById('scope').value,organisation:document.getElementById('coop').value,personnesRencontrées:document.getElementById('interviewees').value,auditeur:document.getElementById('auditor').value,contexte:document.getElementById('context').value,réponses:answers,scores:c.scores,scoreGlobal:c.overall,observations:dimensions.map((d,i)=>({dimension:d.title,notes:document.getElementById('note'+i).value})),casUsage:[...document.querySelectorAll('#cases input:checked')].map(x=>x.value),autresCas:document.getElementById('otherCases').value,priorité:document.getElementById('priority').value,sponsor:document.getElementById('sponsor').value,contraintes:document.getElementById('constraints').value,formation:document.getElementById('training').value,budget:document.getElementById('budget').value,prochaineÉtape:document.getElementById('next').value}}
-
-const ITICIA_RECEIVER_URL = "https://script.google.com/macros/s/AKfycbwsfQkxw6N77r8KrGxGpNo5915MPCDGVbvASvXJ2wiFOiq8kaMvYoEQOFYUlyX1YpHHOw/exec";
-let sendingDiagnostic = false;
-let sendTimeout = null;
-function showSendStatus(message, kind){
- const box=document.getElementById('sendStatus');
- box.classList.remove('hidden');
- box.textContent=message;
- box.style.borderLeft='4px solid '+(kind==='ok'?'#23834a':kind==='wait'?'#b08030':'#b33a3a');
-}
-function submitDiagnostic(){
- if(sendingDiagnostic)return;
- const data=collect();
- if(!data.entreprise.trim()){alert("Merci de renseigner le nom de l'entreprise.");document.getElementById('company').focus();return}
- if(data.réponses.some(x=>x.value===null)){alert("Merci de répondre aux 48 questions ou de sélectionner « Non concerné » lorsque nécessaire.");return}
- if(!ITICIA_RECEIVER_URL.startsWith('https://script.google.com/macros/s/')){
-  showSendStatus("Le service de réception n'est pas encore configuré. L'export JSON reste disponible.",'error');return;
- }
- data.identifiantDemande='EN_ATTENTE';
- data.website='';
- const form=document.getElementById('sendForm');
- document.getElementById('sendPayload').value=JSON.stringify(data);
- sendingDiagnostic=true;
- showSendStatus("Transmission en cours… Attendez la confirmation. Si elle n’arrive pas sous 45 secondes, vérifiez la réception dans Google Sheets avant tout nouvel envoi.",'wait');
- form.action=ITICIA_RECEIVER_URL;
- form.submit();
- clearTimeout(sendTimeout);
- sendTimeout=setTimeout(function(){
-  if(!sendingDiagnostic)return;
-  sendingDiagnostic=false;
-  showSendStatus("Aucune confirmation reçue après 45 secondes. Le diagnostic a peut-être été enregistré malgré tout. Vérifiez d’abord la feuille Google Sheets « ITICIA — Diagnostics IA BTP reçus » avant de renvoyer. Si aucune ligne n’apparaît, téléchargez le JSON et contactez ITICIA.",'error');
- },45000);
-}
-window.addEventListener('message',function(event){
- if(event.source!==document.getElementById('sendFrame').contentWindow)return;
- const result=event.data;
- if(!result||typeof result!=='object'||typeof result.ok!=='boolean')return;
- sendingDiagnostic=false;
- clearTimeout(sendTimeout);
- if(result.ok){
-  showSendStatus("Diagnostic reçu par ITICIA. Identifiant : "+result.id+" · Réception : "+result.date+". Conservez cet identifiant.",'ok');
- }else{
-  showSendStatus(result.message||"La réception n'a pas pu être confirmée. Téléchargez le fichier JSON et transmettez-le par e-mail.",'error');
- }
-});
 
 function saveDraft(){let data=collect();let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='diagnostic-ia-btp-'+(data.entreprise||'entreprise').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href)}
 function resetForm(){if(confirm("Effacer toutes les réponses et recommencer ?"))location.reload()}
