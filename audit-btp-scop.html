@@ -101,10 +101,17 @@ permalink: /audit-btp-scop.html
 <div class="toolbar noprint">
 <button class="btn" onclick="generateReport()">Générer la restitution complète</button>
 <button class="btn secondary" onclick="saveDraft()">Exporter les réponses (JSON)</button>
+<button class="btn" onclick="submitDiagnostic()">Transmettre mon diagnostic à ITICIA</button>
 <button class="btn secondary" onclick="printReport('external')">PDF — Rapport entreprise</button>
 <button class="btn secondary" onclick="printReport('internal')">PDF — Rapport interne ITICIA</button>
 <button class="btn outline" onclick="resetForm()">Réinitialiser</button>
 </div>
+<div id="sendStatus" class="notice hidden" role="status" aria-live="polite"></div>
+<form id="sendForm" method="POST" target="sendFrame" style="display:none">
+<input type="hidden" name="payload" id="sendPayload">
+<input type="text" name="website" tabindex="-1" autocomplete="off">
+</form>
+<iframe name="sendFrame" id="sendFrame" title="Confirmation de transmission" style="display:none"></iframe>
 <div id="report" class="card report hidden">
 <div class="section-head"><div class="num">17</div><div><h2>Restitution du diagnostic — synthèse de maturité IA BTP</h2><p id="reportMeta"></p></div></div>
 <div class="scoregrid" id="overall"></div>
@@ -252,6 +259,44 @@ function printReport(type){
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-external','print-internal'));
 
 function collect(){let c=calc();let answers=[];let idx=0;dimensions.forEach(d=>d.qs.forEach(q=>{let na=document.querySelector('input[name="q'+idx+'"][value="na"]')?.checked;let v=document.querySelector('input[name="q'+idx+'"]:checked');answers.push({dimension:d.title,question:q,value:na?'Non concerné':v?Number(v.value):null});idx++}));return {outil:"Diagnostic IA BTP ITICIA",version:"1.0",entreprise:document.getElementById('company').value,date:document.getElementById('date').value,activité:document.getElementById('activity').value,effectif:document.getElementById('size').value,périmètre:document.getElementById('scope').value,organisation:document.getElementById('coop').value,personnesRencontrées:document.getElementById('interviewees').value,auditeur:document.getElementById('auditor').value,contexte:document.getElementById('context').value,réponses:answers,scores:c.scores,scoreGlobal:c.overall,observations:dimensions.map((d,i)=>({dimension:d.title,notes:document.getElementById('note'+i).value})),casUsage:[...document.querySelectorAll('#cases input:checked')].map(x=>x.value),autresCas:document.getElementById('otherCases').value,priorité:document.getElementById('priority').value,sponsor:document.getElementById('sponsor').value,contraintes:document.getElementById('constraints').value,formation:document.getElementById('training').value,budget:document.getElementById('budget').value,prochaineÉtape:document.getElementById('next').value}}
+
+const ITICIA_RECEIVER_URL = "COLLER_ICI_URL_APPLICATION_WEB_GOOGLE";
+let sendingDiagnostic = false;
+function showSendStatus(message, kind){
+ const box=document.getElementById('sendStatus');
+ box.classList.remove('hidden');
+ box.textContent=message;
+ box.style.borderLeft='4px solid '+(kind==='ok'?'#23834a':kind==='wait'?'#b08030':'#b33a3a');
+}
+function submitDiagnostic(){
+ if(sendingDiagnostic)return;
+ const data=collect();
+ if(!data.entreprise.trim()){alert("Merci de renseigner le nom de l'entreprise.");document.getElementById('company').focus();return}
+ if(data.réponses.some(x=>x.value===null)){alert("Merci de répondre aux 48 questions ou de sélectionner « Non concerné » lorsque nécessaire.");return}
+ if(!ITICIA_RECEIVER_URL.startsWith('https://script.google.com/macros/s/')){
+  showSendStatus("Le service de réception n'est pas encore configuré. L'export JSON reste disponible.",'error');return;
+ }
+ data.identifiantDemande='EN_ATTENTE';
+ data.website='';
+ const form=document.getElementById('sendForm');
+ document.getElementById('sendPayload').value=JSON.stringify(data);
+ sendingDiagnostic=true;
+ showSendStatus("Transmission en cours… Ne fermez pas cette page avant la confirmation.",'wait');
+ form.action=ITICIA_RECEIVER_URL;
+ form.submit();
+}
+window.addEventListener('message',function(event){
+ if(event.source!==document.getElementById('sendFrame').contentWindow)return;
+ const result=event.data;
+ if(!result||typeof result!=='object'||typeof result.ok!=='boolean')return;
+ sendingDiagnostic=false;
+ if(result.ok){
+  showSendStatus("Diagnostic reçu par ITICIA. Identifiant : "+result.id+" · Réception : "+result.date+". Conservez cet identifiant.",'ok');
+ }else{
+  showSendStatus(result.message||"La réception n'a pas pu être confirmée. Téléchargez le fichier JSON et transmettez-le par e-mail.",'error');
+ }
+});
+
 function saveDraft(){let data=collect();let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='diagnostic-ia-btp-'+(data.entreprise||'entreprise').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href)}
 function resetForm(){if(confirm("Effacer toutes les réponses et recommencer ?"))location.reload()}
 document.getElementById('date').value=new Date().toISOString().slice(0,10);renderQuestions();updateProgress();
